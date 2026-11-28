@@ -1,0 +1,197 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  color: #f4f7f1;
+  background: #101510;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 22px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(142, 255, 66, .13), transparent 48%),
+    linear-gradient(145deg, #101510 0%, #172019 55%, #0b100c 100%);
+}
+
+.glow {
+  position: fixed;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: .18;
+  pointer-events: none;
+}
+
+.glow-one {
+  top: -100px;
+  left: -80px;
+  background: #9dff43;
+}
+
+.glow-two {
+  right: -100px;
+  bottom: -110px;
+  background: #4bff9b;
+}
+
+.gym-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 540px);
+  padding: clamp(30px, 7vw, 56px) 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid rgba(177, 255, 111, .2);
+  border-radius: 26px;
+  background: linear-gradient(150deg, rgba(34, 45, 34, .96), rgba(17, 24, 18, .96));
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .48), inset 0 1px rgba(255,255,255,.04);
+}
+
+.topline {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #baff82;
+  font-size: .72rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a5ff55;
+  box-shadow: 0 0 12px #a5ff55;
+}
+
+.dumbbell {
+  margin: 25px 0 15px;
+  font-size: clamp(3rem, 12vw, 4.5rem);
+  filter: drop-shadow(0 8px 18px rgba(157, 255, 67, .16));
+}
+
+.eyebrow {
+  color: #a7b4a1;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+h1 {
+  margin-top: 13px;
+  color: #f7faF4;
+  font-size: clamp(2.4rem, 10vw, 4.2rem);
+  line-height: .98;
+  font-weight: 1000;
+  letter-spacing: -2px;
+}
+
+h1 span {
+  color: #a8ff55;
+  text-shadow: 0 0 28px rgba(168, 255, 85, .18);
+}
+
+.subtitle {
+  max-width: 340px;
+  margin-top: 18px;
+  color: #c1cbbd;
+  font-size: clamp(.92rem, 3.5vw, 1.05rem);
+  line-height: 1.5;
+}
+
+.button-area {
+  margin-top: 30px;
+}
+
+.button {
+  min-width: 132px;
+  min-height: 50px;
+  padding: 14px 23px;
+  border: 0;
+  border-radius: 999px;
+  font-size: .95rem;
+  font-weight: 900;
+  letter-spacing: .4px;
+  cursor: pointer;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+
+.yes {
+  color: #14200f;
+  background: linear-gradient(135deg, #c2ff7d, #8ce83f);
+  box-shadow: 0 8px 28px rgba(142, 232, 63, .22);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.yes:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 12px 34px rgba(142, 232, 63, .32);
+}
+
+.no {
+    position: relative;
+    color: #e9eee6;
+    background: #303a30;
+    border: 1px solid rgba(255,255,255,.13);
+    transition: none;
+}
+
+.hint {
+  margin-top: 24px;
+  color: #82907e;
+  font-size: .78rem;
+}
+
+button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+.notification {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: #df4e06;
+    color: #ffffff;
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 14px;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 999;
+    transition: opacity .3s ease, transform .3s ease;
+    text-align: center;
+    width: max-content;
+    max-width: calc(100% - 30px);
+}
+
+.notification.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 380px) {
+  body { padding: 14px; }
+  .gym-card { padding-inline: 18px; }
+  .button { min-width: 116px; padding-inline: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yes { transition: none; }
+}
